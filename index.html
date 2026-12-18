@@ -1827,9 +1827,9 @@ const VINYL_SVG = (function(){
     + '<path d="M160 138a70 70 0 0 1-24 25" stroke="rgba(244,244,242,.4)" stroke-width="2" stroke-linecap="round"/>'
     + '<circle cx="100" cy="100" r="36" fill="#0B0B0B" stroke="#F4F4F2" stroke-width="1.4"/>'
     + '<circle cx="100" cy="100" r="30" stroke="rgba(244,244,242,.35)" stroke-width=".8"/>'
-    + '<text x="100" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#F4F4F2">LOADED</text>'
-    + '<text x="100" y="104" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="6.5" letter-spacing="1.2" fill="#F4F4F2">AND LOCKED</text>'
-    + '<text x="100" y="117" text-anchor="middle" font-family="Courier Prime, monospace" font-size="4.6" letter-spacing="1" fill="rgba(244,244,242,.7)">THE META SONG · TNF</text>'
+    + '<text x="100" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#F4F4F2">THE META</text>'
+    + '<text x="100" y="104" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="6.5" letter-spacing="1.2" fill="#F4F4F2">THEORY</text>'
+    + '<text x="100" y="117" text-anchor="middle" font-family="Courier Prime, monospace" font-size="4.6" letter-spacing="1" fill="rgba(244,244,242,.7)">ITERATION 227 · TNF</text>'
     + '<circle cx="100" cy="100" r="3.2" fill="#F4F4F2"/>'
     + '</svg>';
 })();
@@ -1865,9 +1865,9 @@ function buildDossier(){
   // beside the cover: a record that plays the meta song — the track that is
   // the whole theory of the architecture — spinning while it plays
   const vinyl = '<div class="vinyl" id="metaVinyl">'
-    + '<div class="vinyl-deck"><button type="button" class="vinyl-disc" aria-pressed="false" aria-label="Play Loaded and Locked, the meta song">' + VINYL_SVG + '</button>' + TONEARM_SVG + '</div>'
-    + '<div class="vinyl-caption"><b>Loaded and Locked</b> &middot; the meta song<br><span class="vinyl-state">Play</span></div>'
-    + '<audio id="metaAudio" preload="none" src="audio/loaded-and-locked.mp3"></audio>'
+    + '<div class="vinyl-deck"><button type="button" class="vinyl-disc" aria-pressed="false" aria-label="Play The Meta Theory, Iteration 227">' + VINYL_SVG + '</button>' + TONEARM_SVG + '</div>'
+    + '<div class="vinyl-caption"><b>The Meta Theory</b> &middot; Iteration 227<br><span class="vinyl-state">Play</span></div>'
+    + '<audio id="metaAudio" preload="none" src="audio/the-meta-theory.mp3"></audio>'
     + '</div>';
   // The cover's roots flow: a second copy of the cover sits over the first,
   // put through a displacement field that drifts slowly and snaps to a new
