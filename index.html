@@ -361,16 +361,16 @@ html.view-phone .intro-poster{display:block; position:relative; max-width:560px;
 .intro-poster-note{position:absolute; left:7.778%; top:73.325%; width:8.556%; height:7.258%; pointer-events:none; opacity:0; transition:opacity .3s ease;}
 /* phone poster: the ink reflection under the man drifts in a slow loop (canvas drawn by the script at the end of the page) */
 .intro-poster-ink{position:absolute; left:33.3333%; top:55.8313%; width:35.5556%; height:31.0174%; display:block; pointer-events:none;}
-/* the street lamps light in the one red, one distance at a time: the pair
+/* the street lamps light a soft gaslight yellow, one distance at a time: the pair
    nearest him, then the middle pair, then each farther lamp down the street,
    0.6s apart, each with the flicker the man at the bar and "DECEPTION" use
    (see noirbar-glitch): every 15s, 1.5s after, step-end. Each lamp holds,
    shudders, and goes out in the same order. Each box is three times its
    lamp's glass, measured off the poster (900x1612); multiplied over it, the
-   white glass takes a soft red, the black iron stays black, and a faint
+   white glass takes a warm yellow, the black iron stays black, and a faint
    haze tints the paper close round it. */
 .intro-poster-lamp{position:absolute; display:block; pointer-events:none; opacity:0; mix-blend-mode:multiply;
-  background:radial-gradient(closest-side, rgba(184,36,26,.8) 0, rgba(184,36,26,.8) 28%, rgba(184,36,26,.3) 42%, rgba(184,36,26,.08) 68%, rgba(184,36,26,0) 100%);}
+  background:radial-gradient(closest-side, rgba(255,188,64,.85) 0, rgba(255,192,72,.85) 28%, rgba(255,206,110,.38) 42%, rgba(255,214,130,.12) 68%, rgba(255,214,130,0) 100%);}
 @keyframes intro-lamp{
   0%{opacity:.7;} .5%{opacity:.3;} 1%{opacity:0;} 1.4%{opacity:.7;} 1.9%{opacity:.4;} 2.4%{opacity:0;} 2.8%{opacity:.7;} 3.3%{opacity:.5;} 3.8%{opacity:.7;}
   20%{opacity:.45;} 20.4%{opacity:.7;} 23.6%{opacity:0;} 24%{opacity:.35;} 24.4%, 100%{opacity:0;}
