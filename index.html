@@ -776,7 +776,7 @@ html.view-phone .dossier.is-landing .vinyl, html.view-phone .dossier.is-landing 
 @media(prefers-reduced-motion:reduce){ .plate .wcd{animation:none !important;} }
 /* each line runs from just short of the list to the stage's edge, so the
    white its name comes up in is part of it */
-.bk-rows{position:absolute; left:40%; right:0; top:10.923%; height:83.482%; display:flex; flex-direction:column; --num-x:10.556%; --name-x:32%;}
+.bk-rows{position:absolute; left:40%; right:0; top:6.285%; height:88.12%; display:flex; flex-direction:column; --num-x:10.556%; --name-x:32%;}
 .bk-row{position:relative; flex:1 1 0; display:block; width:100%; min-height:0; margin:0; padding:0; background:none; border:0; cursor:pointer; color:var(--ink); text-align:left; -webkit-tap-highlight-color:transparent;}
 .bk-row:focus-visible{outline:none;}
 .bk-num, .bk-name{position:absolute; top:50%; transform:translateY(-50%); white-space:nowrap; line-height:1;}
@@ -823,7 +823,7 @@ html.view-phone .dossier.is-landing .vinyl, html.view-phone .dossier.is-landing 
    white for a name: the card drops in under the book instead */
 @media(max-width:700px){
   .bk-stage{--sw:1040; aspect-ratio:1040 / 1008;}
-  .bk-rows{left:0; top:3.5%; height:93%; --num-x:69.5%;}
+  .bk-rows{left:0; top:1%; height:97%; --num-x:69.5%;}
   .bk-num{font-size:16px; font-size:4.55cqw; font-weight:500;}
   .bk-name{display:none;}
 }
@@ -4034,8 +4034,10 @@ function landOnReturn(watch, el, imgs, ms, need, mayStrike, trace){
   const rows = document.createElement('div');
   rows.className = 'bk-rows';
   rows.setAttribute('role', 'group');
-  rows.setAttribute('aria-label', 'The chapters');
-  rows.innerHTML = CHAPTERS.map((ch, i) => '<button type="button" class="bk-row" data-n="' + ch.n + '" aria-expanded="false" style="--i:' + i + '"'
+  rows.setAttribute('aria-label', 'The introduction and the chapters');
+  // the Introduction heads the list and opens straight into the reader, as the stool does
+  rows.innerHTML = '<button type="button" class="bk-row" data-intro style="--i:0"><span class="bk-num">Introduction</span></button>'
+    + CHAPTERS.map((ch, i) => '<button type="button" class="bk-row" data-n="' + ch.n + '" aria-expanded="false" style="--i:' + (i + 1) + '"'
     + ' aria-label="Chapter ' + pad2(ch.n) + ': ' + esc(ch.title) + '"><span class="bk-num">Chapter ' + pad2(ch.n) + '</span>'
     + '<span class="bk-name" aria-hidden="true">' + esc(ch.title) + '</span></button>').join('');
   stage.appendChild(rows);
@@ -4108,7 +4110,7 @@ function landOnReturn(watch, el, imgs, ms, need, mayStrike, trace){
     card.focus({preventScroll:true});
     if(below.matches && card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
-  rows.addEventListener('click', e => { const row = e.target.closest('.bk-row'); if(row) show(row); });
+  rows.addEventListener('click', e => { const row = e.target.closest('.bk-row'); if(!row) return; if(row.hasAttribute('data-intro')){ close(false); openIntroReader(); } else show(row); });
   card.addEventListener('click', e => {
     if(e.target.closest('[data-close]')){ close(true); return; }
     const chip = e.target.closest('.chip[data-mech]');
